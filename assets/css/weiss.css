@@ -131,16 +131,32 @@
 /* Eine durchgehende weisse Bühne. Die Animation steuert nur die 3D-Kamera. */
 .hero-flight { position:absolute; inset:0; z-index:-2; pointer-events:none; }
 .hero-flight canvas { display:block; width:100%; height:100%; }
+.hero-flight.is-recorded :is(video,img) {
+  display:block; position:absolute; top:var(--film-y); left:73.9%;
+  width:var(--film-w); height:auto; aspect-ratio:39/64; transform:translate(-50%,-50%);
+  mask-image:linear-gradient(180deg,transparent,#000 12%,#000 87%,transparent);
+}
+.hero-flight.inset-film {
+  mask-image:linear-gradient(90deg,transparent calc(73.9% - var(--film-w)*.5),
+    #000 calc(73.9% - var(--film-w)*.415),#000 calc(73.9% + var(--film-w)*.415),
+    transparent calc(73.9% + var(--film-w)*.5));
+}
 .hero--slogan .hero-fade {
   background: linear-gradient(90deg,#fff 0%, #fff 48%,#fffffff7 51%,#ffffffad 55%,transparent 62%),
               linear-gradient(180deg,#fff 3%,#ffffffea 9%,transparent 21%,transparent 75%,#fff 98%);
 }
 .hero-flight.is-still { background: url(../img/baustelle.webp) 73% 54% / auto min(100%,63vw) no-repeat; }
 @media (max-width:600px), (max-width:919px) and (min-height:601px) {
+  .hero-flight.is-recorded :is(video,img) { left:50%; }
+  .hero-flight.inset-film {
+    mask-image:linear-gradient(90deg,transparent calc(50% - var(--film-w)*.5),
+      #000 calc(50% - var(--film-w)*.43),#000 calc(50% + var(--film-w)*.43),
+      transparent calc(50% + var(--film-w)*.5));
+  }
   .hero--slogan .hero-fade {
     background: linear-gradient(180deg,#fff 0%,#fffffff2 var(--copy-end,27%),transparent calc(var(--copy-end,27%) + 13%),transparent 83%,#fff 100%);
   }
-  .hero-flight.is-still { background: url(../img/baustelle-mobil.webp) 50% 65% / auto 100% no-repeat; }
+  .hero-flight.is-still { background: url(../img/baustelle-mobil.webp) 50% 68% / 100% auto no-repeat; }
 }
 
 /* Team und direkter Kontakt */

@@ -8,9 +8,10 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/roboto-latin-wght-normal.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/infradot.css?v=b1f9383bd55d">
-  <link rel="stylesheet" href="assets/css/weiss.css?v=4bead918a5da">
+  <link rel="stylesheet" href="assets/css/weiss.css?v=0a640bf0ae52">
   <script defer src="assets/js/main.js?v=74f1979f5497"></script>
-  <script defer src="assets/js/globe.js?v=6b78ded0aa9e"></script>
+  <link data-renderer rel="preload" as="script" href="assets/js/globe.js?v=5dce3e8445be" media="(min-width:920px) and (pointer:fine) and (prefers-reduced-motion:no-preference)">
+  <script defer src="assets/js/anflug.js?v=1e1992556185"></script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -50,7 +51,9 @@
 <main id="inhalt">
 
 <section class="hero hero--slogan" aria-labelledby="hero-title">
-  <div class="hero-flight" data-flight aria-hidden="true"></div>
+  <div class="hero-flight" data-flight aria-hidden="true"
+       data-movie="assets/img/anflug.mp4" data-first="assets/img/globus-mobil.webp"
+       data-last="assets/img/baustelle-mobil.webp"></div>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="container hero-slogan">
     <div class="hero-copy">
