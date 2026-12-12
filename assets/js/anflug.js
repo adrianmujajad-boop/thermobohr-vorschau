@@ -57,10 +57,10 @@
   video.muted = video.defaultMuted = video.playsInline = true;
   video.disablePictureInPicture = video.disableRemotePlayback = true;
   video.poster = stage.dataset.first;
-  video.preload = 'none';
+  video.preload = 'auto';
   stage.dataset.phase = 'world';
   stage.append(video);
-  let active = false, done = false;
+  let active = false, done = false, started = false, timer;
   const visible = new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting;
     sync();
@@ -68,6 +68,7 @@
   function finish() {
     if (done) return;
     done = true;
+    clearTimeout(timer);
     visible.disconnect();
     document.removeEventListener('visibilitychange', sync);
     reduced.removeEventListener('change', finish);
@@ -83,17 +84,33 @@
     });
     stage.dataset.phase = 'landed';
   }
+  function play() {
+    if (done || !active || document.hidden || !video.paused) return;
+    started = true;
+    clearTimeout(timer);
+    video.play().catch(error => {
+      if (error.name !== 'AbortError' || (active && !document.hidden && video.paused)) finish();
+    });
+  }
+  function buffered() {
+    // Der Globus bleibt sichtbar, während die ersten 650 ms der Fahrt laden.
+    if (!started && video.buffered.length && video.buffered.end(0) >= .65) play();
+  }
   function sync() {
     if (done) return;
     if (!active || document.hidden) {
       video.pause();
       return;
     }
+    if (started) return play();
     if (!video.src) video.src = stage.dataset.movie;
-    video.play().catch(error => {
-      if (error.name !== 'AbortError' || (active && !document.hidden && video.paused)) finish();
-    });
+    clearTimeout(timer);
+    // Manche Browser laden auf Mobilfunk erst nach dem ersten play()-Aufruf.
+    timer = setTimeout(play, 1100);
+    buffered();
   }
+  video.addEventListener('progress', buffered);
+  video.addEventListener('canplaythrough', buffered);
   video.addEventListener('timeupdate', () => {
     if (done) return;
     const p = video.currentTime / video.duration;
