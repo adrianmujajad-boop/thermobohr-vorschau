@@ -2,27 +2,9 @@
    Farben und Formen aus dem Logo: Dunkelgrün → Hellgrün, runde, kräftige Geometrie. */
 
 @font-face {
-  font-family: "Outfit";
-  src: url("../fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  font-family: "Roboto";
+  src: url("../fonts/roboto-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Unbounded";
-  src: url("../fonts/unbounded-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("../fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
   font-display: swap;
 }
 
@@ -44,9 +26,9 @@
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
   --header-h: 88px;
-  --font: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: "Unbounded", var(--font);
+  --font: "Roboto", Arial, Helvetica, sans-serif;
+  --mono: var(--font);
+  --display: var(--font);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: dark;
 }

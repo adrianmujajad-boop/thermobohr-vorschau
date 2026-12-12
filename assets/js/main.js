@@ -84,7 +84,7 @@
 /* ---------- Über-uns-Slider ----------
    Bilder fahren nach oben, der Text wechselt mit – endlos: nach dem letzten Bild kommt das erste von unten.
    Wechselt nur, solange der Abschnitt sichtbar ist.
-   Takt wie in der Vorlage: alle 3,5 s ein Wechsel (1 s Fahrt, 2,5 s Ruhe).
+   Die Lesedauer pro Folie steht im Attribut data-interval.
    Pause bei Tastatur-Fokus und per Knopf; Tastatur (Pfeile) und Wischen (links/rechts) auf dem Handy. */
 (() => {
   document.querySelectorAll('[data-us-slider]').forEach((root) => {
@@ -98,7 +98,7 @@
     const total = slides.length;
     if (total < 2) return;
 
-    // Auf kleinen Displays lud der Browser trotz loading="lazy" sofort alle drei Fotos.
+    // Auf kleinen Displays lud der Browser trotz loading="lazy" sofort alle Fotos.
     const preparePhotos = () => {
       slides.forEach((slide, i) => {
         const img = slide.querySelector('img[data-src]');
@@ -125,7 +125,8 @@
     let remaining = interval;
     let visible = false;
     let held = false; // Tastatur-Fokus im Abschnitt
-    let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let stopped = reducedMotion.matches;
 
     const pad = (n) => String(n + 1).padStart(2, '0');
     const running = () => visible && !held && !stopped && !document.hidden;
@@ -181,12 +182,12 @@
           void incoming.offsetHeight;
         }
         outgoing.style.setProperty('--us-exit', -dir);
+        // Bei schnellem Wechsel darf nur das letzte Bild noch ausfahren.
         slides.forEach((slide, i) => {
           slide.classList.toggle('is-active', i === next);
+          slide.classList.toggle('is-leaving', slide === outgoing && !reducedMotion.matches);
           slide.setAttribute('aria-hidden', String(i !== next));
         });
-        incoming.classList.remove('is-leaving');
-        outgoing.classList.add('is-leaving');
         copies.forEach((copy, i) => {
           copy.classList.toggle('is-leaving', i === index);
           copy.classList.toggle('is-active', i === next);

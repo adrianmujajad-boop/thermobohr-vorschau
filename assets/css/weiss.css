@@ -39,7 +39,7 @@
   .us-media::after {
     background:linear-gradient(180deg,#fff,transparent 15%,transparent 85%,#fff),
       linear-gradient(270deg,#0c28133d,transparent 9%),
-      linear-gradient(90deg,#fff 10%,#fffffff5 30%,#ffffffd9 40%,transparent 69%);
+      linear-gradient(90deg,#fff 30%,#ffffffdf 39%,transparent 53%);
   }
   .us-content { max-width: min(36vw,460px); }
 }
@@ -89,7 +89,7 @@
   .process li:not(:last-child)::after {top:21px;bottom:-19px}
 }
 .page-heading {padding-top:calc(var(--header-h) + clamp(48px,7vw,90px)); margin-bottom:clamp(30px,5vw,64px)}
-.detail-list, .pair, .gallery, .legal {padding-bottom:clamp(65px,9vw,120px)}
+.detail-list, .pair, .reference-note, .legal {padding-bottom:clamp(65px,9vw,120px)}
 .detail {border-top:1px solid var(--line); padding:42px 0; display:grid; grid-template-columns:2fr 3fr; gap:40px;}
 .detail h2 {display:flex; align-items:center; align-self:start; gap:20px; font-size:clamp(22px,2.2vw,31px);line-height:1.1;letter-spacing:-.03em}
 .detail .icon {flex-shrink:0}
@@ -378,5 +378,37 @@
   }
   @media (pointer:coarse) {
     .drill-scroll {pointer-events:none}
+  }
+}
+
+/* Bildausschnitte der vier Aufnahmen im bestehenden Über-uns-Slider. */
+.us-seeblick img {object-position:50% 52%}
+.us-leitungen img {object-position:50% 44%}
+.us-baustelle img {object-position:21% 55%}
+.us-bohrgeraet img {object-position:20% 50%}
+@media (min-width:769px) {
+  .us-slider {
+    --us-cap:min(64vw,calc(var(--us-height) * 1.4));
+    --us-fade:min(12vw,calc(var(--us-cap) * .20));
+  }
+}
+@media (max-width:768px) {
+  .us-media {height:min(360px,91vw)}
+  .us-seeblick img {object-position:50% 46%}
+  .us-leitungen img {object-position:50% 68%}
+  .us-baustelle img {object-position:38% 55%}
+  .us-bohrgeraet img {object-position:39% 50%}
+}
+@media (min-width:520px) and (max-width:768px) {
+  .us-leitungen img {object-position:50% 43%}
+  .us-seeblick img {object-position:50% 53%}
+}
+@media (min-width:769px) and (max-width:1200px) {
+  /* Beide Querformate zentrieren, damit auch am Tablet der Mast im Foto bleibt. */
+  .us-slide:is(.us-baustelle,.us-bohrgeraet) img {
+    position:absolute;top:50%;right:0;height:min(100%,57vw);transform:translateY(-50%);
+    mask-image:linear-gradient(90deg,transparent,#000 var(--us-fade)),
+      linear-gradient(transparent,#000 15%,#000 85%,transparent);
+    mask-composite:intersect;
   }
 }
