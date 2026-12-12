@@ -3,270 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thermobohr AG – Erdsondenbohrungen. Energie aus der Tiefe.</title>
-  <meta name="description" content="Thermobohr AG – Erdsondenbohrungen für Erdwärme. Erdwärme verstehen: Leistungen, Bohrtechnik, Projektablauf und das Zusammenspiel von Erdsonde und Wärmepumpe.">
-  <meta name="theme-color" content="#071b15">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23071b15'/%3E%3Cpath d='M10 11h20M20 11v21M24 18q0-10 10-11-1 10-10 11' fill='none' stroke='%23b9dc87' stroke-width='2'/%3E%3C/svg%3E">
-  <!-- Bühne, Viewer und Bohranimation teilt diese Seite mit der kombinierten Fassung -->
-  <link rel="stylesheet" href="kombi.css?v=20261029205325">
-  <link rel="stylesheet" href="website.css?v=20261029205325">
-  <link rel="stylesheet" href="daisy-button.css?v=20261029205325">
-  <link rel="stylesheet" href="ending.css?v=20261029205325">
-  <link rel="stylesheet" href="mobile-depth.css?v=20261029205325">
-  <link rel="stylesheet" href="stationen.css?v=20261029205325">
-  <link rel="stylesheet" href="einstieg.css?v=20261029205325">
-  <link rel="stylesheet" href="ui.css?v=20261029205325">
-  <!-- Einstieg beim Öffnen: ohne defer, damit er vor dem ersten Bild greift (einmal pro Besuch) -->
-  <script type="importmap">{"imports":{"three":"./echt/vendor/build/three.module.js"}}</script>
-  <script type="module" src="echt/echt.js?v=20261029205325"></script>
-  <script src="einstieg.js?v=20261029205325"></script>
-  <script defer src="rig-model.js?v=20261029205325"></script>
-  <script defer src="kombi.js?v=20261029205325"></script>
-  <script defer src="stationen.js?v=20261029205325"></script>
-  <script defer src="website.js?v=20261029205325"></script>
-  <script defer src="ending-app.js?v=20261029205325"></script>
-<link rel="stylesheet" href="content.css?v=20261029205325"><script defer src="content.js?v=20261029205325"></script></head>
-<body class="website">
-  <header class="header">
-    <a class="brand" href="#start" aria-label="Thermobohr AG – Start"><img src="assets/Logo-hell.png" alt="Thermobohr AG" width="1024" height="146"></a>
-    <nav class="hauptnav" aria-label="Hauptnavigation">
-      <a href="leistungen.html">Leistungen</a>
-      <a href="erdsondenbohrung.html">Erdsondenbohrung</a>
-      <a href="maschinenpark.html">Maschinenpark</a>
-      <a href="ueber-uns.html">Über uns</a>
-      <a href="referenzen.html">Referenzen</a>
-      <a class="nav-kontakt" href="kontakt.html">Kontakt <span class="ico ico-ne" aria-hidden="true"></span></a>
+  <title>Erdsondenbohrung und Erdwärme – Thermobohr AG</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/infradot.css?v=58d31bcc8633">
+  <link rel="stylesheet" href="assets/css/weiss.css?v=353c681623a2">
+  <script defer src="assets/js/main.js?v=f212ca5aac74"></script>
+  <script defer src="assets/js/globe.js?v=67372974f4d2"></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Thermobohr AG – Startseite">
+      <img src="assets/img/thermobohr.png" width="1024" height="146" alt="Thermobohr AG" />
+    </a>
+    <nav class="mainnav" id="menu" aria-label="Hauptnavigation" data-nav>
+      <ul class="mainnav-list">
+        <li class="mainnav-item" style="--i: 0">
+          <a class="mainnav-link" aria-current="page" href="index.html">Home<svg class="mainnav-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        </li>
+        <li class="mainnav-item" style="--i: 1">
+          <a class="mainnav-link" href="leistungen.html">Dienstleistungen<svg class="mainnav-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        </li>
+        <li class="mainnav-item" style="--i: 2">
+          <a class="mainnav-link" href="ueber-uns.html">Über uns<svg class="mainnav-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        </li>
+        <li class="mainnav-item" style="--i: 3">
+          <a class="mainnav-link" href="referenzen.html">Referenzen<svg class="mainnav-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+        </li>
+        <li class="mainnav-item" style="--i: 4">
+          <a class="mainnav-link" href="kontakt.html">Kontakt<svg class="mainnav-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg></a>
+          <div class="mainnav-drop mainnav-drop--kontakt">
+            <ul class="mainnav-sub"><li style="--j: 1"><a href="tel:+41445017670">+41 44 501 76 70</a></li><li style="--j: 2"><a href="mailto:info@thermobohr.ch">info@thermobohr.ch</a></li></ul>
+          </div>
+        </li>
+      </ul>
     </nav>
-    <details class="menu">
-      <summary aria-label="Menü öffnen"><i></i><i></i></summary>
-      <nav aria-label="Hauptnavigation mobil">
-        <div class="menu-kopf" aria-hidden="true"><img src="assets/Logo-dunkel.png" alt="" width="1024" height="146"></div>
-        <a href="leistungen.html">Leistungen</a>
-        <a href="erdsondenbohrung.html">Erdsondenbohrung</a>
-        <a href="waermepumpen.html">Erdsonde &amp; Wärmepumpe</a>
-        <a href="maschinenpark.html">Maschinenpark</a>
-        <a href="ueber-uns.html">Über uns</a>
-        <a href="referenzen.html">Referenzen</a>
-        <a href="faq.html">Fragen &amp; Antworten</a>
-        <a class="nav-kontakt" href="kontakt.html">Kontakt <span class="ico ico-ne" aria-hidden="true"></span></a>
-      </nav>
-    </details>
-  </header>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span></span><span></span><span></span><span class="sr-only">Menü öffnen</span>
+    </button>
+  </div>
+</header>
+<div class="nav-backdrop" data-menu-close aria-hidden="true"></div>
+<main id="inhalt">
 
-  <main id="start">
-    <!-- Die Höhe dieser Sektion bestimmt die Scrolllänge der Animation; data-farben="tiefe" lässt die Farben mit der Bohrtiefe wandern. -->
-    <section id="bohrung" class="bohrung" data-farben="tiefe" aria-labelledby="hero-title">
-      <div class="stage" data-mode="3d">
-        <canvas id="echt" aria-hidden="true"></canvas>
-        <canvas id="szene" tabindex="0" role="img" aria-label="Bohrgerät als 3D-Liniengrafik über einer Erdsondenbohrung. Im oberen Bereich mit den Pfeiltasten drehen, mit Plus und Minus zoomen, mit 0 zurücksetzen. Beim Scrollen folgt die Bohrung bis 500 Meter Tiefe."></canvas>
-
-
-        <section class="closing-sheet" id="ending-panel" aria-label="Aus Tiefe wird Wärme" aria-hidden="true" inert>
-          <div class="closing-layout">
-            <div class="closing-top"><span>THERMOBOHR AG</span><span>500 M · BEISPIELBOHRUNG</span></div>
-            <div class="closing-content">
-              <div class="closing-copy">
-                <p class="closing-kicker"><span></span>DIE BOHRUNG IST DER ANFANG.</p>
-                <h2 class="closing-title">Aus Tiefe<br>wird Wärme.</h2>
-                <div class="closing-actions">
-                  <a class="btn btn-primary" href="kontakt.html">Ihr Projekt besprechen <span class="ico ico-ne" aria-hidden="true"></span></a>
-                  <a class="closing-secondary" href="erdsondenbohrung.html">Mehr zur Erdsondenbohrung <span class="ico ico-e" aria-hidden="true"></span></a>
-                </div>
-              </div>
-              <div class="closing-viewport-label" aria-hidden="true"><span>BOHRTECHNIK</span><span>3D-ANSICHT</span></div>
-            </div>
-            <div class="closing-bottom"><span>VON DER PLANUNG BIS ZUR FERTIGEN SONDE.</span><a href="#leistungen">Unsere Leistungen entdecken <span class="ico ico-s" aria-hidden="true"></span></a></div>
-          </div>
-        </section>
-
-        <!-- Geräteansicht: Ziehen dreht das Gerät; .viewer.an zeigt den Greif-Cursor und blendet die Messwerte aus -->
-        <div class="viewer an" data-von="0" data-bis="0.07" aria-hidden="true"></div>
-
-        <div class="hud hud-links" aria-hidden="true">
-          <div class="leiter" id="leiter-tiefe"></div>
-          <div>
-            <div class="wert"><b id="tiefe">0</b>&thinsp;m</div>
-            <div class="sub" id="schicht">Geländeoberkante</div>
-          </div>
-        </div>
-        <div class="hud hud-rechts" aria-hidden="true">
-          <div class="leiter" id="leiter-temp"></div>
-          <div>
-            <div class="wert"><b id="temp">10.5</b>&thinsp;°C</div>
-            <div class="sub" id="phase">Bohrbereit</div>
-          </div>
-        </div>
-
-        <div class="caps">
-          <!-- Dunkler Verlauf hinter dem Hero-Text wie im Schluss: die Landschaft tritt links (schmal: oben) zurück.
-               Text und Verlauf blenden langsam aus, der Verlauf etwas später (data-aus: Länge der Blende im Scrollfortschritt). -->
-          <div class="hero-grund" aria-hidden="true" data-von="0" data-bis="0.085" data-aus="0.055"></div>
-          <div class="cap seite hero-copy" data-von="0" data-bis="0.06" data-aus="0.045">
-            <p class="eyebrow"><span class="tiny-leaf" aria-hidden="true"></span>ERDSONDENBOHRUNGEN</p>
-            <h1 id="hero-title">Wärme beginnt<br>in <em>der Tiefe.</em></h1>
-            <a class="primary-link" href="#leistungen"><span class="primary-text">Erdsonden entdecken</span><span class="primary-pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-          </div>
-
-          <!-- Stationen während der Bohrung (stationen.js, stationen.css). Jede hat einen eigenen Auftritt (data-stil)
-               und eine eigene Kameraeinstellung (data-kamera, kombi.js). text-rechts: Text rechts der Bohrung. -->
-          <article class="thema" data-stil="vermessen" data-kamera="ansatz" data-von="0.095" data-bis="0.15">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <p class="thema-nr">01 · Standort</p>
-                <h2>Erst verstehen, <br><em>dann bohren.</em></h2>
-                <p>Geologie, Grundwasserschutz und Platz vor Ort: Wir klären, was Ihr Grundstück hergibt, und bereiten die Bewilligung beim Kanton vor.</p>
-                <a class="thema-link" href="leistungen.html">Leistungen <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-              <svg class="motiv motiv-ziel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8"/><circle cx="20" cy="20" r="1.4"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10"/></svg>
-              <span class="scanlinie" aria-hidden="true"></span>
-            </div>
-          </article>
-          <article class="thema text-rechts" data-stil="wasser" data-kamera="wasserlinie" data-von="0.165" data-bis="0.215">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <p class="thema-nr">02 · Grundwasserschutz</p>
-                <h2>Sicher durch <br><em>Kies und Wasser.</em></h2>
-                <p>Eine Schutzverrohrung hält das Lockergestein zurück. Grundwasser wird sauber durchbohrt und später dicht verschlossen.</p>
-                <p class="fakt">Grundwasser ab ca. 6 m · Beispielprofil</p>
-                <a class="thema-link" href="erdsondenbohrung.html">Erdsondenbohrung <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-              <svg class="motiv motiv-welle" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6q7.5-5 15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0t15 0"/></svg>
-            </div>
-          </article>
-          <article class="thema" data-stil="takt" data-kamera="makro" data-von="0.232" data-bis="0.292">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <p class="thema-nr">03 · Maschinenpark<span class="motiv-takt" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
-                <h2>Die Technik: <br><em>Schlag und Drehung.</em></h2>
-                <p>Das Raupenbohrgerät bringt den Bohrmast bis an den Ansatzpunkt. Im Fels arbeitet der Imlochhammer – Schlag und Drehung zugleich.</p>
-                <a class="thema-link" href="maschinenpark.html">Maschinenpark <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-            </div>
-          </article>
-          <article class="thema text-rechts" data-stil="temperatur" data-kamera="orbit" data-von="0.307" data-bis="0.372">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <p class="thema-nr">04 · Erdwärme</p>
-                <h2>Kein Sommer, <br><em>kein Winter.</em></h2>
-                <svg class="motiv-jahr" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12C12.5 0 37.5 0 50 12S87.5 24 100 12S137.5 0 150 12S187.5 24 200 12"/></svg>
-                <p>Ab rund 15 m bleibt der Untergrund das ganze Jahr gleich warm. Die Wärmepumpe macht daraus Heizwärme und Warmwasser.</p>
-                <p class="fakt"><span data-temperatur aria-hidden="true">Das ganze Jahr rund 10 °C</span><span class="sr-only">Ab rund 15 m Tiefe das ganze Jahr rund 10 °C.</span></p>
-                <a class="thema-link" href="waermepumpen.html">Erdsonde &amp; Wärmepumpe <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-            </div>
-          </article>
-          <article class="thema" data-stil="bauplan" data-kamera="plan" data-von="0.39" data-bis="0.462">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <span class="masslinie" aria-hidden="true"><i></i></span>
-                <p class="thema-nr">05 · Planung</p>
-                <h2>Jeder Meter <br><em>ist berechnet.</em></h2>
-                <p>Bohrtiefe und Anzahl Sonden richten sich nach Wärmebedarf und Gestein. Pro 100 m wird es rund 3 °C wärmer.</p>
-                <p class="fakt">Beispielbohrung · <span data-zahl="500" data-phase="zahl" aria-hidden="true">500</span><span class="sr-only">500</span> m</p>
-                <a class="thema-link" href="faq.html">Fragen &amp; Antworten <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-            </div>
-          </article>
-          <article class="thema text-rechts" data-stil="lot" data-kamera="lot" data-von="0.478" data-bis="0.565">
-            <div class="thema-text">
-              <span class="motiv-lot" aria-hidden="true"><i></i></span>
-              <div class="thema-inhalt">
-                <p class="thema-nr">06 · Haltung</p>
-                <h2>Sorgfalt <br><em>auf jedem Meter.</em></h2>
-                <p>Lotrecht bohren, alles protokollieren, den Platz sauber hinterlassen – so verstehen wir unsere Arbeit.</p>
-                <a class="thema-link" href="philosophie.html">Unsere Philosophie <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-            </div>
-          </article>
-
-          <div class="cap" data-kamera="endtiefe" data-von="0.59" data-bis="0.645">
-            <p class="z1">500 m – <em>Endtiefe erreicht.</em></p>
-            <p class="z2 warm">Rund 25&nbsp;°C im Gestein · vereinfachtes Beispielprofil.</p>
-          </div>
-          <div class="cap" data-kamera="rueckbau" data-von="0.655" data-bis="0.715">
-            <p class="z1">Gestänge zurück.</p>
-            <p class="z2">Stange für Stange wird das Bohrgestänge ausgebaut.</p>
-          </div>
-
-          <article class="thema" data-stil="absenken" data-kamera="sonde" data-von="0.728" data-bis="0.8">
-            <div class="thema-text">
-              <div class="thema-inhalt">
-                <p class="thema-nr">07 · Erdwärmesonde</p>
-                <h2>Die Sonde <br><em>geht in die Tiefe.</em></h2>
-                <p>Doppel-U-Rohre mit Sondenfuss werden bis auf Endtiefe abgesenkt und vor dem Einbau auf Dichtheit geprüft.</p>
-                <a class="thema-link" href="erdsondenbohrung.html">Erdsondenbohrung <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-              <svg class="motiv motiv-schlaufe" viewBox="0 0 22 120" aria-hidden="true"><path pathLength="1" d="M5 0V106a6 6 0 0 0 12 0V0"/></svg>
-            </div>
-          </article>
-          <article class="thema text-rechts" data-stil="verpressen" data-kamera="verpressen" data-von="0.812" data-bis="0.885">
-            <div class="thema-text">
-              <span class="motiv-fuellung" aria-hidden="true"></span>
-              <span class="fuellung-kante" aria-hidden="true"></span>
-              <div class="thema-inhalt">
-                <p class="thema-nr">08 · Hinterfüllung</p>
-                <h2>Von unten <br><em>nach oben verpresst.</em></h2>
-                <p>Die Hinterfüllung dichtet das Bohrloch ab und leitet die Wärme aus dem Gestein zur Sonde – über Jahrzehnte.</p>
-                <a class="thema-link" href="referenzen.html">Referenzen <span class="ico ico-ne" aria-hidden="true"></span></a>
-              </div>
-            </div>
-          </article>
-          <div class="cap seite finale" aria-hidden="true" inert data-von="0.905" data-bis="1.01">
-            <p class="eyebrow"><span class="tiny-leaf" aria-hidden="true"></span>THERMOBOHR AG</p>
-            <h2>Eine Bohrung.<br><em>Jahrzehnte Wärme.</em></h2>
-            <p class="intro">Leise, unsichtbar, erneuerbar – direkt unter Ihrem Grundstück.</p>
-            <a class="primary-link" href="kontakt.html"><span class="primary-text">Projekt anfragen</span><span class="primary-pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
-          </div>
-        </div>
-
-        <nav class="journey" aria-label="Stationen der Bohrung" aria-hidden="true" inert>
-          <div class="journey-meta"><span class="journey-current">01 / 08</span><button type="button" class="journey-next"><span class="journey-next-text">Weiter · Standort</span><span class="ico ico-s" aria-hidden="true"></span></button></div>
-          <div class="journey-stops">
-            <button type="button" aria-label="Station 01: Standort" title="Standort"><span class="stop-nr" aria-hidden="true">01</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 02: Grundwasserschutz" title="Grundwasserschutz"><span class="stop-nr" aria-hidden="true">02</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 03: Maschinenpark" title="Maschinenpark"><span class="stop-nr" aria-hidden="true">03</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 04: Erdwärme" title="Erdwärme"><span class="stop-nr" aria-hidden="true">04</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 05: Planung" title="Planung"><span class="stop-nr" aria-hidden="true">05</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 06: Haltung" title="Haltung"><span class="stop-nr" aria-hidden="true">06</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 07: Erdwärmesonde" title="Erdwärmesonde"><span class="stop-nr" aria-hidden="true">07</span><span class="stop-balken" aria-hidden="true"></span></button>
-            <button type="button" aria-label="Station 08: Hinterfüllung" title="Hinterfüllung"><span class="stop-nr" aria-hidden="true">08</span><span class="stop-balken" aria-hidden="true"></span></button>
-          </div>
-        </nav>
-
-        <a class="scroll-cue" href="#leistungen"><span>UNTER DER OBERFLÄCHE</span><span class="ico ico-s" aria-hidden="true"></span></a>
-        <a class="ueberspringen" href="#stationen">Animation überspringen</a>
-      </div>
-    </section>
-
-    <!-- Startseite wie Bohrfix: nach der Animation nur das Nötigste (Leistungen, Kurzporträt, Kontakt).
-         Jahresverlauf steht auf leistungen.html, der Projektablauf auf erdsondenbohrung.html#ablauf. -->
-    <div class="editorial" id="stationen">
-      <section class="ed-section ed-services" id="leistungen" aria-labelledby="stationen-titel">
-        <div class="ed-heading" data-reveal><p class="ed-kicker">01 / LEISTUNGEN</p><div><h2 id="stationen-titel" tabindex="-1">Ein guter Grund.<br><em>Für Ihre neue Heizung.</em></h2><p class="ed-lead">Erdsonden erschliessen die natürliche Wärme unter Ihrem Grundstück. Für Raumwärme und Warmwasser – heute und morgen.</p></div></div>
-        <div class="ed-service-grid">
-          <a class="ed-service" href="erdsondenbohrung.html" data-reveal><div class="ed-illustration"><img src="assets/editorial/erdsonde.svg" alt="Schematischer Querschnitt einer Erdsonde neben einem Haus" width="640" height="480" loading="lazy"></div><div class="ed-service-copy"><h3>Erdsondenbohrung <span class="ico ico-ne" aria-hidden="true"></span></h3><span class="ed-more">Mehr erfahren</span></div></a>
-          <a class="ed-service" href="waermepumpen.html" data-reveal><div class="ed-illustration"><img src="assets/editorial/waermekreislauf.svg" alt="Schematischer Wärmekreislauf zwischen Erdsonde, Wärmepumpe und Gebäude" width="640" height="480" loading="lazy"></div><div class="ed-service-copy"><h3>Erdsonde &amp; Wärmepumpe <span class="ico ico-ne" aria-hidden="true"></span></h3><span class="ed-more">Mehr erfahren</span></div></a>
-        </div>
-        <div class="ed-service-links" data-reveal><a href="leistungen.html"><span>Unsere Leistungen</span><span class="ico ico-ne" aria-hidden="true"></span></a><a href="maschinenpark.html"><span>Unser Maschinenpark</span><span class="ico ico-ne" aria-hidden="true"></span></a></div>
-      </section>
-      <section class="ed-section ed-about" id="unternehmen" aria-labelledby="about-title">
-        <div class="ed-about-mark" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M-20 310C110 120 150 440 420 125M-20 280C110 90 150 410 420 95M-20 250C110 60 150 380 420 65M-20 220C110 30 150 350 420 35M-20 190C110 0 150 320 420 5M-20 160C110-30 150 290 420-25M-20 340C110 150 150 470 420 155M-20 370C110 180 150 500 420 185"/></g><path d="M125 117h150M200 117v168" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="200" cy="285" r="5" fill="currentColor"/></svg><span>THERMOBOHR AG</span></div>
-        <div class="ed-about-copy" data-reveal><p class="ed-kicker">02 / THERMOBOHR</p><h2 id="about-title">Mit Sorgfalt.<br><em>Für die Wärme von morgen.</em></h2><p>Sorgfältige Vorbereitung, klare Absprachen und saubere Ausführung. Unser Anspruch an Erdwärme.</p><a class="ed-text-link" href="ueber-uns.html">Über uns <span class="ico ico-ne" aria-hidden="true"></span></a></div>
-      </section>
+<section class="hero hero--slogan" aria-labelledby="hero-title">
+  <div class="hero-flight" data-flight aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="container hero-slogan">
+    <div class="hero-copy">
+      <p class="hero-keywords"><span class="hero-word" style="--word-index: 0">Planen</span> <span class="hero-word" style="--word-index: 1">Bohren</span> <span class="hero-word" style="--word-index: 2">Heizen</span></p>
+      <h1 id="hero-title" class="hero-headline"><span class="hero-headline-line" style="--line-index: 0">Die Experten</span> <span class="hero-headline-line hero-headline-accent" style="--line-index: 1">für Ihre Erdsondenbohrung.</span></h1>
     </div>
+  </div>
+</section>
 
-  </main>
 
-  <footer class="site-footer">
-    <div class="footer-cta"><div><p>WÄRME BEGINNT MIT EINEM GESPRÄCH</p><h2>Was liegt unter<br><em>Ihrem Vorhaben?</em></h2></div><a href="kontakt.html">Projekt besprechen <span class="ico ico-ne" aria-hidden="true"></span></a></div>
-    <div class="footer-main"><div class="footer-company"><a class="footer-brand" href="index.html"><img src="assets/Logo-hell.png" alt="Thermobohr AG" width="1024" height="146"></a><p>Erdsondenbohrungen.<br>Energie aus der Tiefe.</p></div>
-      <div class="footer-column"><p>LEISTUNGEN</p><a href="leistungen.html">Übersicht</a><a href="erdsondenbohrung.html">Erdsondenbohrung</a><a href="waermepumpen.html">Erdsonde &amp; Wärmepumpe</a><a href="maschinenpark.html">Maschinenpark</a></div>
-      <div class="footer-column"><p>THERMOBOHR</p><a href="ueber-uns.html">Über uns</a><a href="philosophie.html">Unsere Philosophie</a><a href="team.html">Team</a><a href="offene-stellen.html">Offene Stellen</a><a href="referenzen.html">Referenzen</a><a href="kontakt.html">Kontakt</a></div>
-      <div class="footer-column"><p>GUT ZU WISSEN</p><a href="faq.html">Fragen &amp; Antworten</a><a href="seitenuebersicht.html">Alle Seiten</a><a href="kontakt.html#anfrage">Anfrage vorbereiten</a><a href="erdsondenbohrung.html#ablauf">Ihr Projektablauf</a></div>
-    </div><div class="footer-bottom"><span>© 2026 Thermobohr AG</span><span class="draft-flag">Website-Entwurf · Firmendaten noch zu ergänzen</span><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div></div>
-  </footer>
+<section class="section home-services" id="leistungen" aria-labelledby="leistungen-title">
+  <div class="container">
+    <div class="section-head" data-reveal><h2 id="leistungen-title" class="section-title">Dienstleistungen</h2></div>
+    <ul class="service-grid service-grid--compact"><li><a class="service-tile" href="leistungen.html#standort" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><h3 class="tile-title">Standortprüfung</h3></a></li>
+<li><a class="service-tile" href="leistungen.html#planung" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v5M6 3v18h6m2-18v5h4M9 12h5m-5 4h2m3 2 2 2 5-6"/></svg><h3 class="tile-title">Planung</h3></a></li>
+<li><a class="service-tile" href="leistungen.html#erdsondenbohrung" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h6m6 0h6M3 16h6m6 0h6M9 3h6v5H9zM12 8v13m-2-2 2 2 2-2M7 3h10"/></svg><h3 class="tile-title">Erdsondenbohrung</h3></a></li>
+<li><a class="service-tile" href="leistungen.html#tiefbauarbeiten" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h5l2 11h6l2-11h5M3 12l-1 1m3 2-3 3m4 0-2 2m17-8 1 1m-3 2 3 3m-4 0 2 2M12 3v11m-2-2 2 2 2-2"/></svg><h3 class="tile-title">Tiefbauarbeiten</h3></a></li>
+<li><a class="service-tile" href="leistungen.html#verbindungsleitungen" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h9a7 7 0 0 1 7 7v9M3 10h9a2 2 0 0 1 2 2v9M3 3.5v8m3-8v8m6.5 6H21m-8.5 3H21"/></svg><h3 class="tile-title">Verbindungsleitungen</h3></a></li>
+<li><a class="service-tile" href="leistungen.html#heizen" data-reveal><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10l10-8 10 8M5 8v13h14V8M9 17c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></svg><h3 class="tile-title">Heizen</h3></a></li></ul>
+  </div>
+</section><section class="us-slider is-paused" id="ueber-uns" aria-roledescription="Karussell" aria-labelledby="us-heading" data-us-slider data-interval="3500">
+  <div class="us-media">
+    <div class="us-track">
+      <div class="us-slide is-active" aria-hidden="false">
+        <img src="assets/img/bohrplatz-gesamt-1600.webp" srcset="assets/img/bohrplatz-gesamt-800.webp 600w, assets/img/bohrplatz-gesamt-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Bohrplatz der Thermobohr AG im Überblick" style="object-position:50% 55%" loading="lazy" decoding="async">
+      </div>
+      <div class="us-slide is-capped" aria-hidden="true">
+        <img src="assets/img/bohrtechnik-detail-1600.webp" srcset="assets/img/bohrtechnik-detail-800.webp 600w, assets/img/bohrtechnik-detail-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Detail der Technik am Bohrplatz" style="object-position:50% 50%" loading="lazy" decoding="async">
+      </div>
+      <div class="us-slide is-capped" aria-hidden="true">
+        <img src="assets/img/bohrgeraet-seite-1600.webp" srcset="assets/img/bohrgeraet-seite-800.webp 600w, assets/img/bohrgeraet-seite-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Seitenansicht auf der Baustelle" style="object-position:50% 56%" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="us-content">
+      <div class="us-head">
+        <h2 class="us-eyebrow" id="us-heading"><span class="us-pulse" aria-hidden="true"></span>Über uns</h2>
+        <span class="us-count" aria-hidden="true"><b>01</b> / 03</span>
+      </div>
+      <div class="us-copies" aria-live="off">
+          <div class="us-copy is-active" role="group" aria-roledescription="Folie" aria-label="1 von 3">
+            <h3 class="us-title">Thermobohr AG aus Hünenberg.</h3>
+            <a class="us-link" href="ueber-uns.html">Mehr über uns</a>
+          </div>
+          <div class="us-copy" role="group" aria-roledescription="Folie" aria-label="2 von 3" aria-hidden="true" inert>
+            <h3 class="us-title">Vom Bohrplatz bis ins Haus.</h3>
+            <a class="us-link" href="leistungen.html">Unsere Leistungen</a>
+          </div>
+          <div class="us-copy" role="group" aria-roledescription="Folie" aria-label="3 von 3" aria-hidden="true" inert>
+            <h3 class="us-title">Ein Blick auf den Bohrplatz.</h3>
+            <a class="us-link" href="referenzen.html">Bilder ansehen</a>
+          </div>
+      </div>
+    </div>
+  </div>
+  <div class="us-nav">
+    <button class="us-dot is-active" type="button" aria-label="Folie 1 von 3" aria-current="true"></button>
+    <button class="us-dot" type="button" aria-label="Folie 2 von 3"></button>
+    <button class="us-dot" type="button" aria-label="Folie 3 von 3"></button>
+    <button class="us-toggle" type="button" aria-label="Bildwechsel anhalten">
+      <svg class="us-icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg>
+      <svg class="us-icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9a.6.6 0 0 0 .9.5l7.2-4.5a.6.6 0 0 0 0-1L3.9 1A.6.6 0 0 0 3 1.5z"/></svg>
+    </button>
+  </div>
+</section>
 
-  <span class="sr-only" id="view-status" role="status" aria-live="polite"></span>
-</body>
-</html>
+
+
+<section class="section section-alt" aria-labelledby="ablauf-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Ablauf</p><h2 id="ablauf-title" class="section-title">In sechs Schritten zur Erdwärme.</h2>
+    </div>
+    <ol class="process"><li data-reveal><a href="leistungen.html#standort"><span class="process-num">01</span><h3><span>Standort</span> prüfen</h3></a></li><li data-reveal><a href="leistungen.html#planung"><span class="process-num">02</span><h3><span>Bewilligungen</span> einholen</h3></a></li><li data-reveal><a href="leistungen.html#erdsondenbohrung"><span class="process-num">03</span><h3><span>Bohrung</span> ausführen</h3></a></li><li data-reveal><a href="leistungen.html#tiefbauarbeiten"><span class="process-num">04</span><h3><span>Tiefbauarbeiten</span> ausführen</h3></a></li><li data-reveal><a href="leistungen.html#verbindungsleitungen"><span class="process-num">05</span><h3><span>Verbindungsleitungen</span> erstellen</h3></a></li><li data-reveal><a href="leistungen.html#heizen"><span class="process-num">06</span><h3><span>Mit Erdwärme</span> heizen</h3></a></li></ol>
+  </div>
+</section>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container" data-reveal>
+    <h2 id="cta-title" class="cta-title">Sprechen wir über Ihr Projekt.</h2>
+    <p class="cta-text">Für eine erste Einschätzung helfen uns die Adresse und ein Plan Ihres Grundstücks.</p>
+    <div class="cta-actions"><a class="cta-btn" href="tel:+41445017670">+41 44 501 76 70</a>
+      <a class="cta-btn cta-btn--brand" href="kontakt.html#anfrage">Bohrung anfragen</a></div>
+  </div>
+</section></main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand"><img src="assets/img/thermobohr.png" width="1024" height="146" alt="Thermobohr AG" loading="lazy">
+      <p>Thermobohr AG<br>Erdsondenbohrungen für Heizung und Warmwasser.</p></div>
+    <div><p class="footer-title">Navigation</p>
+      <ul class="footer-links"><li><a href="index.html">Home</a></li>
+<li><a href="leistungen.html">Dienstleistungen</a></li>
+<li><a href="ueber-uns.html">Über uns</a></li>
+<li><a href="referenzen.html">Referenzen</a></li>
+<li><a href="kontakt.html">Kontakt</a></li></ul></div>
+    <div><p class="footer-title">Dienstleistungen</p>
+      <ul class="footer-links"><li><a href="leistungen.html#standort">Standortprüfung</a></li>
+<li><a href="leistungen.html#planung">Planung</a></li>
+<li><a href="leistungen.html#erdsondenbohrung">Erdsondenbohrung</a></li>
+<li><a href="leistungen.html#tiefbauarbeiten">Tiefbauarbeiten</a></li>
+<li><a href="leistungen.html#verbindungsleitungen">Verbindungsleitungen</a></li>
+<li><a href="leistungen.html#heizen">Heizen</a></li></ul></div>
+    <div><p class="footer-title">Kontakt</p><address class="footer-address"><strong>Thermobohr AG</strong>Bösch 81<br>6331 Hünenberg</address><p class="footer-meta"><a href="tel:+41445017670">+41 44 501 76 70</a><br><a href="mailto:info@thermobohr.ch">info@thermobohr.ch</a></p></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Thermobohr AG</span>
+    <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+<div class="drill-scroll" role="scrollbar" aria-label="Seitenposition" aria-controls="inhalt"
+     aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+  <span class="drill-bore" aria-hidden="true"></span>
+  <span class="drill-rod" aria-hidden="true"></span>
+  <span class="drill-bit" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+</body></html>

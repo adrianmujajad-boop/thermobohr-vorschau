@@ -1,0 +1,12 @@
+Thermobohr AG – Gelände im Kameraanflug
+Quelle der Höhenraster und der Bergprofile: Mapzen Terrain Tiles (Terrarium)
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers.
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+Für die Gestaltung wurden zwei Ausschnitte um die Zentralschweiz bilinear
+abgetastet, auf 20-m-Höhenstufen verdichtet und für die Darstellung überhöht.
+Das Modell ist weder eine Vermessung noch eine Planungsgrundlage.
+Die Landflächen des Globus stammen von Natural Earth (1:50m).
