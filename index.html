@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Erdsondenbohrung und Erdwärme – Thermobohr AG</title>
   <link rel="icon" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/infradot.css?v=58d31bcc8633">
-  <link rel="stylesheet" href="assets/css/weiss.css?v=353c681623a2">
-  <script defer src="assets/js/main.js?v=f212ca5aac74"></script>
-  <script defer src="assets/js/globe.js?v=67372974f4d2"></script>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/infradot.css?v=7ea14b111c11">
+  <link rel="stylesheet" href="assets/css/weiss.css?v=bfd31aa8ecd5">
+  <script defer src="assets/js/main.js?v=ecbc8ad15bf1"></script>
+  <script defer src="assets/js/globe.js?v=9894f37a8eac"></script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -74,13 +75,14 @@
   <div class="us-media">
     <div class="us-track">
       <div class="us-slide is-active" aria-hidden="false">
-        <img src="assets/img/bohrplatz-gesamt-1600.webp" srcset="assets/img/bohrplatz-gesamt-800.webp 600w, assets/img/bohrplatz-gesamt-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Bohrplatz der Thermobohr AG im Überblick" style="object-position:50% 55%" loading="lazy" decoding="async">
+        <img data-src="assets/img/bohrplatz-gesamt-1600.webp" data-srcset="assets/img/bohrplatz-gesamt-800.webp 600w, assets/img/bohrplatz-gesamt-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Bohrplatz der Thermobohr AG im Überblick" style="object-position:50% 55%" decoding="async">
+        <noscript><img src="assets/img/bohrplatz-gesamt-1600.webp" srcset="assets/img/bohrplatz-gesamt-800.webp 600w, assets/img/bohrplatz-gesamt-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Bohrplatz der Thermobohr AG im Überblick" style="object-position:50% 55%" loading="lazy" decoding="async"></noscript>
       </div>
       <div class="us-slide is-capped" aria-hidden="true">
-        <img src="assets/img/bohrtechnik-detail-1600.webp" srcset="assets/img/bohrtechnik-detail-800.webp 600w, assets/img/bohrtechnik-detail-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Detail der Technik am Bohrplatz" style="object-position:50% 50%" loading="lazy" decoding="async">
+        <img data-src="assets/img/bohrtechnik-detail-1600.webp" data-srcset="assets/img/bohrtechnik-detail-800.webp 600w, assets/img/bohrtechnik-detail-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Detail der Technik am Bohrplatz" style="object-position:50% 50%" decoding="async">
       </div>
       <div class="us-slide is-capped" aria-hidden="true">
-        <img src="assets/img/bohrgeraet-seite-1600.webp" srcset="assets/img/bohrgeraet-seite-800.webp 600w, assets/img/bohrgeraet-seite-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Seitenansicht auf der Baustelle" style="object-position:50% 56%" loading="lazy" decoding="async">
+        <img data-src="assets/img/bohrgeraet-seite-1600.webp" data-srcset="assets/img/bohrgeraet-seite-800.webp 600w, assets/img/bohrgeraet-seite-1600.webp 1200w" sizes="(max-width:768px) 92vw, 76vw" width="1200" height="1600" alt="Seitenansicht auf der Baustelle" style="object-position:50% 56%" decoding="async">
       </div>
     </div>
   </div>
@@ -137,8 +139,7 @@
 </section></main>
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div class="footer-brand"><img src="assets/img/thermobohr.png" width="1024" height="146" alt="Thermobohr AG" loading="lazy">
-      <p>Thermobohr AG<br>Erdsondenbohrungen für Heizung und Warmwasser.</p></div>
+    <div class="footer-brand"><img src="assets/img/thermobohr.png" width="1024" height="146" alt="Thermobohr AG" loading="lazy"></div>
     <div><p class="footer-title">Navigation</p>
       <ul class="footer-links"><li><a href="index.html">Home</a></li>
 <li><a href="leistungen.html">Dienstleistungen</a></li>
@@ -161,7 +162,10 @@
 <div class="drill-scroll" role="scrollbar" aria-label="Seitenposition" aria-controls="inhalt"
      aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
   <span class="drill-bore" aria-hidden="true"></span>
-  <span class="drill-rod" aria-hidden="true"></span>
-  <span class="drill-bit" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="drill-bit" aria-hidden="true">
+    <span class="drill-rod"></span>
+    <span class="drill-face"><span class="drill-rotor"></span></span>
+    <i></i><i></i><i></i><i></i>
+  </span>
 </div>
 </body></html>

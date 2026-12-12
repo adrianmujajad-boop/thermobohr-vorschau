@@ -98,6 +98,27 @@
     const total = slides.length;
     if (total < 2) return;
 
+    // Auf kleinen Displays lud der Browser trotz loading="lazy" sofort alle drei Fotos.
+    const preparePhotos = () => {
+      slides.forEach((slide, i) => {
+        const img = slide.querySelector('img[data-src]');
+        if (!img) return;
+        img.fetchPriority = i ? 'low' : 'auto';
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        img.removeAttribute('data-srcset');
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const preload = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        preload.disconnect();
+        preparePhotos();
+      }, {rootMargin: '420px 0px'});
+      preload.observe(root);
+    } else preparePhotos();
+
     let index = 0;
     let timer = null;
     let startedAt = null;
@@ -274,6 +295,8 @@ document.querySelector('#anfrage')?.addEventListener('submit', event => {
   const bar = document.querySelector('.drill-scroll');
   if (!bar || !window.ResizeObserver) return;
   const bit = bar.querySelector('.drill-bit');
+  const bore = bar.querySelector('.drill-bore');
+  const rotor = bit.querySelector('.drill-rotor');
   const root = document.documentElement;
   const services = document.querySelector('.home-services .section-title');
   let range = 0, travel = 0, grab = 0, revealStart = 0, revealLength = 1;
@@ -286,6 +309,18 @@ document.querySelector('#anfrage')?.addEventListener('submit', event => {
   }
   inputMode();
   touch.addEventListener('change', inputMode);
+  // Die Scroll-Zeitleiste bleibt auch bei ausgelastetem Hauptthread synchron.
+  const supported = typeof ScrollTimeline !== 'undefined' && CSS.supports('animation-timeline: scroll(root block)');
+  let native = false, lastPercent = -1, lastPresence = -1, frame = 0;
+  function setTimeline() {
+    native = supported && !reduced.matches;
+    bar.classList.toggle('drill-native', native);
+    if (native) {
+      bit.style.removeProperty('transform');
+      bore.style.removeProperty('clip-path');
+    }
+  }
+  setTimeline();
   const frames = 32;
   let lastY = scrollY, pending = 0, phase = 0, raf = 0, lastTime = 0;
   function spin(now) {
@@ -294,7 +329,11 @@ document.querySelector('#anfrage')?.addEventListener('submit', event => {
     const advance = Math.sign(pending) * Math.min(Math.abs(pending) * (1 - Math.exp(-dt/43)), .15 * dt);
     phase = (phase + advance + frames) % frames;
     pending -= advance;
-    bit.style.setProperty('--turn', (Math.round(phase) % frames) * 100 / (frames - 1) + '%');
+    const next = Math.round(phase) % frames;
+    if (next !== frame) {
+      frame = next;
+      rotor.style.transform = 'translateX(' + (-100 * frame / frames) + '%)';
+    }
     raf = Math.abs(pending) > .1 ? requestAnimationFrame(spin) : 0;
     if (!raf) bar.classList.remove('is-cutting');
   }
@@ -304,19 +343,28 @@ document.querySelector('#anfrage')?.addEventListener('submit', event => {
     bar.classList.remove('is-cutting');
     lastY = scrollY;
   }
-  reduced.addEventListener('change', stop);
+  reduced.addEventListener('change', () => { stop(); setTimeline(); position(); });
   document.addEventListener('visibilitychange', stop);
 
   function position() {
     if (!range) return;
     const progress = Math.max(0, Math.min(1, window.scrollY / range));
-    bar.style.setProperty('--depth', progress * travel + 'px');
+    if (!native) {
+      bit.style.transform = 'translateY(' + (progress * travel) + 'px)';
+      bore.style.clipPath = 'inset(0 0 ' + (100 - 100 * progress) + '%)';
+    }
     // Nur die Sichtbarkeit verzögern. Der Griff bleibt stets an der echten Seitenposition.
     const presence = services ? Math.max(0, Math.min(1, (scrollY - revealStart) / revealLength)) : 1;
-    if (services) bar.style.setProperty('--presence', String(presence));
+    if (services && presence !== lastPresence) {
+      lastPresence = presence;
+      bar.style.setProperty('--presence', String(presence));
+    }
     const percent = Math.round(progress * 100);
-    bar.setAttribute('aria-valuenow', String(percent));
-    bar.setAttribute('aria-valuetext', percent + ' Prozent');
+    if (lastPercent !== percent) {
+      lastPercent = percent;
+      bar.setAttribute('aria-valuenow', String(percent));
+      bar.setAttribute('aria-valuetext', percent + ' Prozent');
+    }
     const delta = scrollY - lastY;
     lastY = scrollY;
     if (!presence) {
@@ -342,16 +390,19 @@ document.querySelector('#anfrage')?.addEventListener('submit', event => {
     }
     bar.hidden = !range;
     travel = Math.max(0, bar.clientHeight - bit.getBoundingClientRect().height);
+    bar.style.setProperty('--travel', travel + 'px');
     position();
   }
+  let trackTop = 0;
   function move(event) {
     if (!travel) return;
-    const top = event.clientY - bar.getBoundingClientRect().top - grab;
+    const top = event.clientY - trackTop - grab;
     window.scrollTo({top: range * top / travel, behavior:'instant'});
   }
   bar.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary) return;
     event.preventDefault();
+    trackTop = bar.getBoundingClientRect().top;
     const rect = bit.getBoundingClientRect();
     grab = event.clientY >= rect.top && event.clientY <= rect.bottom ? event.clientY - rect.top : rect.height / 2;
     bar.setPointerCapture(event.pointerId);

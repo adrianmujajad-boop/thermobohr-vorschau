@@ -292,46 +292,65 @@
   html.drill-ready {scrollbar-width:none}
   html.drill-ready::-webkit-scrollbar {display:none}
   html:not(.menu-open) .drill-scroll:not([hidden]) {
-    --size:18px;--pipe:4px;--hole:16px;--depth:0px;
+    --size:18px;--pipe:4px;--hole:16px;--travel:0px;
     display:block;position:fixed;inset:7px 0 6px auto;width:24px;z-index:55;
     cursor:pointer;touch-action:none;user-select:none;
   }
   /* Bereits im Anflug mit Maus und Tastatur erreichbar. */
   .drill-scroll {opacity:var(--presence,1)}
   .drill-scroll:is(:hover,:active,:focus-visible) {opacity:1}
-  .drill-bore,.drill-rod {
+  /* Feste Bohrwand. Nur der Ausschnitt und die Position der Krone ändern sich. */
+  .drill-bore,.drill-rod,.drill-scroll::before {
     position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;
   }
-  /* Die Öffnung bleibt am Ansatzpunkt. Nur der Bereich bis zur Krone ist gebohrt. */
   .drill-bore {
-    top:calc(var(--size) * 2.07);width:var(--hole);height:var(--depth);
+    top:calc(var(--size) * 2.07);width:var(--hole);height:var(--travel);
     border-radius:50% / 2px 2px 4px 4px;
     background:#edf3ec url(../img/bohrloch.svg) center top / 100% auto repeat-y;
+    clip-path:inset(0 0 100%);will-change:clip-path;
   }
-  .drill-bore::before {
-    content:"";position:absolute;left:-1px;right:-1px;top:0;transform:translateY(-50%);
-    height:calc(var(--hole) * .42);border-radius:50%;background:#365b43;border:1px solid #a2bca6;
-  }
-  .drill-rod {
-    top:-7px;width:var(--pipe);height:calc(var(--depth) + 9px);
-    background:url(../img/gestaenge.svg) center top / 100% auto repeat-y;
+  .drill-scroll::before {
+    content:"";top:calc(var(--size) * 2.07);width:calc(var(--hole) + 2px);
+    transform:translate(-50%,-50%);height:calc(var(--hole) * .42);border-radius:50%;
+    background:#365b43;border:1px solid #a2bca6;z-index:1;
   }
   .drill-bit {
-    display:block;position:relative;width:var(--size);aspect-ratio:6/13;margin-inline:auto;cursor:grab;
-    transform:translateY(var(--depth));
-    background:url(../img/bohrkopf.webp) var(--turn,0%) center / 3200% 100% no-repeat;
+    display:block;position:relative;width:var(--size);aspect-ratio:6/13;margin-inline:auto;
+    cursor:grab;z-index:2;will-change:transform;
   }
+  .drill-rod {
+    bottom:calc(100% - 2px);width:var(--pipe);height:calc(var(--travel) + 9px);
+    background:url(../img/gestaenge.svg) center top / 100% auto repeat-y;
+  }
+  .drill-face {display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .drill-rotor {
+    display:block;width:3200%;height:100%;will-change:transform;
+    background:url(../img/bohrkopf.webp) 0 0 / 100% 100% no-repeat;
+  }
+  @keyframes drill-down {
+    from {transform:translateY(0)}
+    to {transform:translateY(var(--travel))}
+  }
+  @keyframes drill-open {
+    from {clip-path:inset(0 0 100%)}
+    to {clip-path:inset(0 0 0%)}
+  }
+  .drill-native .drill-bit,.drill-native .drill-bore {
+    animation:drill-down auto linear both;
+    animation-timeline:scroll(root block);
+  }
+  .drill-native .drill-bore {animation-name:drill-open}
   .drill-bit i {display:none}
   @media (prefers-reduced-motion:no-preference) and (min-width:921px) {
     .is-cutting .drill-bit i {
       display:block;position:absolute;bottom:2px;left:50%;width:2px;height:2px;background:#859b77;
       pointer-events:none;opacity:0;animation:cuttings .32s ease-out infinite;
     }
-    .drill-bit i:nth-child(1) {--x:-12px;animation-delay:-.14s}
-    .drill-bit i:nth-child(2) {--x:10px;animation-delay:-.05s}
-    .drill-bit i:nth-child(3) {--x:-10px;animation-delay:-.29s}
-    .drill-bit i:nth-child(4) {--x:9px;animation-delay:-.21s}
-    .drill-bit i:nth-child(n+3) {height:2px;width:2px;background:var(--sky)}
+    .drill-bit i:nth-of-type(1) {--x:-12px;animation-delay:-.14s}
+    .drill-bit i:nth-of-type(2) {--x:10px;animation-delay:-.05s}
+    .drill-bit i:nth-of-type(3) {--x:-10px;animation-delay:-.29s}
+    .drill-bit i:nth-of-type(4) {--x:9px;animation-delay:-.21s}
+    .drill-bit i:nth-of-type(n+3) {height:2px;width:2px;background:var(--sky)}
     @keyframes cuttings {
       0% {opacity:0;transform:translate(calc(.65 * var(--x)),0)}
       25% {opacity:1}
