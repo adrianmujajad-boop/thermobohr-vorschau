@@ -77,7 +77,13 @@
   .footer-title {margin-bottom:10px;letter-spacing:.12em}
   .footer-links {gap:0}
   .footer-links a,.footer-meta a,.footer-bottom a {display:inline-flex;align-items:center;min-height:38px}
-  .footer-bottom {padding-block:16px calc(16px + env(safe-area-inset-bottom))}
+  /* Die Fusszeile bleibt trotz der höheren Tippflächen optisch auf einer Grundlinie. */
+  .footer-bottom {
+    align-items:center;padding-block:16px calc(16px + env(safe-area-inset-bottom));
+    padding-right:max(0px,calc(22px - var(--gutter)));gap:4px 10px;
+    font-size:clamp(12px,3.65vw,13px)
+  }
+  .footer-bottom span:last-child {align-items:center;gap:clamp(12px,calc(20vw - 52px),22px)}
   .process a {padding:11px 0}
   .process li::before {top:16px}
   .process li:not(:last-child)::after {top:21px;bottom:-19px}
